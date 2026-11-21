@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://da8jmhf0sdugr" path="res://scenes/player/comp_camera_handler.tscn" id="2_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://bhkad377uwbnm" path="res://scenes/player/state_machine.tscn" id="3_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://c7g5rw3652nl2" path="res://scenes/player/camera_container.tscn" id="3_vm3kk"]
+[ext_resource type="PackedScene" uid="uid://bt8ngy3l5t6rx" path="res://assets/meshes/puppet.glb" id="5_p47bc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_au7uu"]
 
@@ -30,6 +31,7 @@ camera_allignment_target_node = NodePath("../CameraRotationTarget")
 shape = SubResource("CapsuleShape3D_au7uu")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=33506075]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=929532530]
 mesh = SubResource("CapsuleMesh_au7uu")
@@ -40,4 +42,23 @@ mesh = SubResource("BoxMesh_au7uu")
 
 [node name="CameraRotationTarget" type="Node3D" parent="." unique_id=993911557]
 
-[node name="StateMachine" parent="." unique_id=1389398072 instance=ExtResource("3_t0fl0")]
+[node name="StateMachine" parent="." unique_id=1389398072 node_paths=PackedStringArray("states") instance=ExtResource("3_t0fl0")]
+states = {
+0: null,
+1: NodePath("IdleState"),
+2: NodePath("MoveState"),
+3: NodePath("JumpState"),
+4: NodePath("FallState"),
+5: NodePath("DoubleJumpState")
+}
+
+[node name="puppet" parent="." unique_id=1403241794 instance=ExtResource("5_p47bc")]
+transform = Transform3D(1, 0, 0, 0, 0.50393003, 0, 0, 0, 1, 0.60775703, 1.0936067, 2.224321)
+
+[node name="Circle" parent="puppet" index="0" unique_id=418453190]
+transform = Transform3D(0.5078343, 0, 0, 0, 1.7292937, 0, 0, 0, 0.98413056, -0.5935674, 3.3586648, -1.9457349)
+
+[node name="Cylinder" parent="puppet" index="1" unique_id=2126924050]
+transform = Transform3D(0.18460041, 0, 0, 0, 1.7292937, 0, 0, 0, 0.21054596, -0.5935674, 0.23071957, -2.1869621)
+
+[editable path="puppet"]

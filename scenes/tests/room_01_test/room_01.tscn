@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://d4ld5wf4vkq2s"]
 
+[ext_resource type="Material" uid="uid://b8x2hxjpsy55" path="res://scenes/tests/room_01_test/materials/grain.tres" id="1_7spj8"]
 [ext_resource type="PackedScene" uid="uid://dggqd7qmgkdq0" path="res://scenes/player/player.tscn" id="1_cvvee"]
 [ext_resource type="Texture2D" uid="uid://dsq87ul8bxgij" path="res://scenes/tests/room_01_test/textures/light_light.png" id="2_5krkw"]
 [ext_resource type="Texture2D" uid="uid://ttykukmwrnmw" path="res://scenes/tests/room_01_test/meshes/village_ladder_-_low_poly_medieval_cc0/textures/mdvl_palette_baseColor.png" id="4_4i1pf"]
@@ -22,10 +23,10 @@ glow_enabled = true
 glow_intensity = 0.79
 glow_hdr_threshold = 2.22
 volumetric_fog_enabled = true
-volumetric_fog_albedo = Color(0.22745098, 0.2509804, 0.3764706, 1)
+volumetric_fog_albedo = Color(0.41019565, 0.44456077, 0.6188638, 1)
 volumetric_fog_emission = Color(1.504086e-09, 0.035174593, 0.049025312, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77qcy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7spj8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vub1y"]
 albedo_color = Color(0, 0, 0, 1)
@@ -195,100 +196,122 @@ use_collision = true
 [node name="floor" type="CSGBox3D" parent="shell" unique_id=486004357]
 transform = Transform3D(1.144668, 0, 0, 0, 1.1589586, 0, 0, 0, 1.2380632, -0.0027387156, -0.46902445, 0.28390136)
 size = Vector3(14, 0.2, 14)
-material = SubResource("StandardMaterial3D_77qcy")
+material = ExtResource("1_7spj8")
 
 [node name="ceiling" type="CSGBox3D" parent="shell" unique_id=16302911]
 transform = Transform3D(1.1446681, 0, 0, 0, 1.158959, 0, 0, 0, 1.2380632, 0.12728003, 5.440071, 0.09166312)
 size = Vector3(14.456665, 0.2, 14.310547)
+material = ExtResource("1_7spj8")
 
 [node name="wall_back" type="CSGBox3D" parent="shell" unique_id=1995027752]
 transform = Transform3D(1.1446681, 0, 0, 0, 1.158959, 0, 0, 0, 1.2380632, -0.0027387156, 2.5442693, -8.3825445)
 size = Vector3(14, 5, 0.3)
+material = ExtResource("1_7spj8")
 
 [node name="wall_left" type="CSGBox3D" parent="shell" unique_id=2092194333]
 transform = Transform3D(1.1446681, 0, 0, 0, 1.158959, 0, 0, 0, 1.2380632, -8.015415, 2.5442693, 0.28390136)
 size = Vector3(0.3, 5, 14)
+material = ExtResource("1_7spj8")
 
 [node name="wall_right" type="CSGBox3D" parent="shell" unique_id=1494822108]
 transform = Transform3D(1.1446681, 0, 0, 0, 1.158959, 0, 0, 0, 1.2380632, 8.009939, 2.5442693, 0.28390136)
 size = Vector3(0.3, 5, 14)
+material = ExtResource("1_7spj8")
 
 [node name="window_cut_1" type="CSGBox3D" parent="shell" unique_id=1600683612]
 transform = Transform3D(1.0000004, 0, 0, 0, 2.3565903, 0, 0, 0, 2.0351589, 2.7641861, 3.38812, -9.201352)
 operation = 2
 size = Vector3(1.4491577, 1.1463623, 1.590332)
+material = ExtResource("1_7spj8")
 
 [node name="window_cut_2" type="CSGBox3D" parent="shell" unique_id=1165451055]
 transform = Transform3D(1.0000004, 0, 0, 0, 2.3565905, 0, 0, 0, 2.0351589, 0.4771878, 3.38812, -9.201352)
 operation = 2
 size = Vector3(1.4491577, 1.1463623, 1.590332)
+material = ExtResource("1_7spj8")
 
 [node name="window_cut_3" type="CSGBox3D" parent="shell" unique_id=1763177271]
 transform = Transform3D(1.0000004, 0, 0, 0, 3.1908917, 0, 0, 0, 2.433959, -2.7305756, 2.9304116, -9.201352)
 operation = 2
 size = Vector3(3.6387634, 1.1463623, 1.590332)
+material = ExtResource("1_7spj8")
 
 [node name="window_cut_4" type="CSGBox3D" parent="shell" unique_id=941616614]
 transform = Transform3D(-0.017870296, 0, 2.074591, 0, 2.2526946, 0, -3.2151806, 0, -0.01153085, -8.606454, 3.3317919, -2.513527)
 operation = 2
 size = Vector3(2.547409, 0.4257202, 1.0808105)
+material = ExtResource("1_7spj8")
 
 [node name="window_cut_5" type="CSGBox3D" parent="shell" unique_id=878532749]
 transform = Transform3D(-0.017870296, 0, 2.074591, 0, 2.2527432, 0, -3.2152205, 0, -0.011531006, 8.0403595, 3.1850736, -2.517667)
 operation = 2
 size = Vector3(2.547409, 0.8755951, 0.36279297)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_1" type="CSGBox3D" parent="shell" unique_id=697285836]
 transform = Transform3D(0.6081289, 0, 0.0025247121, 0, 0.19490919, 0, 0.003675234, 0, -0.41775775, -2.6703455, 2.8524702, -7.6307507)
 size = Vector3(6.236084, 1, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_2" type="CSGBox3D" parent="shell" unique_id=2017323401]
 transform = Transform3D(2.6582862e-08, 0.25759947, 0, -0.60814834, 1.12601874e-08, 0, 0, 0, -0.2518398, -3.5097888, 3.0242896, -7.3976026)
 size = Vector3(6.4820557, 0.40722656, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_3" type="CSGBox3D" parent="shell" unique_id=1625266615]
 transform = Transform3D(2.6582864e-08, 0.25759947, 0, -0.6081484, 1.1260189e-08, 0, 0, 0, -0.2518398, -2.0453553, 3.02429, -7.3976026)
 size = Vector3(6.4820557, 0.40722656, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_4" type="CSGBox3D" parent="shell" unique_id=1468544741]
 transform = Transform3D(0.37993732, 0, 0.001454918, 0, 0.16399631, 0, 0.0022961549, 0, -0.24074169, 0.52112293, 3.3993926, -8.270966)
 size = Vector3(6.236084, 1, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_5" type="CSGBox3D" parent="shell" unique_id=1392493088]
 transform = Transform3D(2.2366779e-08, 0.16106589, 0, -0.51169527, 7.0405193e-09, 0, 0, 0, -0.14533444, 0.19094697, 3.543962, -8.136418)
 size = Vector3(6.4820557, 0.40722656, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_6" type="CSGBox3D" parent="shell" unique_id=1505337966]
 transform = Transform3D(2.2366782e-08, 0.16106589, 0, -0.5116954, 7.0405206e-09, 0, 0, 0, -0.14533444, 0.7321917, 3.543962, -8.136418)
 size = Vector3(6.4820557, 0.40722656, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_7" type="CSGBox3D" parent="shell" unique_id=671995624]
 transform = Transform3D(0.37993735, 0, 0.001454918, 0, 0.16399634, 0, 0.0022961549, 0, -0.24074171, 2.7938428, 3.399393, -8.270967)
 size = Vector3(6.236084, 1, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_8" type="CSGBox3D" parent="shell" unique_id=1007026301]
 transform = Transform3D(2.2366782e-08, 0.16106589, 0, -0.5116953, 7.04052e-09, 0, 0, 0, -0.14533444, 2.4636667, 3.5439625, -8.136418)
 size = Vector3(6.4820557, 0.40722656, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_union_9" type="CSGBox3D" parent="shell" unique_id=27338280]
 transform = Transform3D(2.2366784e-08, 0.16106589, 0, -0.51169544, 7.0405215e-09, 0, 0, 0, -0.14533444, 3.0049114, 3.5439625, -8.136418)
 size = Vector3(6.4820557, 0.40722656, 3.4750977)
+material = ExtResource("1_7spj8")
 
 [node name="window_cut_6" type="CSGBox3D" parent="shell" unique_id=951852051]
 transform = Transform3D(1.1067975, 0, 0, 0, 2.2580028, 0, 0, 0, 2.0351589, 4.9918528, 3.0978198, -7.82263)
 size = Vector3(1.4491577, 1.7294617, 0.28527832)
+material = ExtResource("1_7spj8")
 
 [node name="window_sphere_cut" type="CSGSphere3D" parent="shell" unique_id=1091778209]
 transform = Transform3D(1.5000006, 0, 0, 0, 1.6025513, 0, 0, 0, 1.5000006, 5.0253325, 3.641561, -7.993007)
 operation = 2
+material = ExtResource("1_7spj8")
 
 [node name="column" type="CSGBox3D" parent="shell" unique_id=1991330101]
 transform = Transform3D(10, 0, 0, 0, 11.964245, 0, 0, 0, 13.034217, -4.6465554, 2.270603, 4.059257)
 size = Vector3(0.08008194, 0.5666504, 0.04272461)
+material = SubResource("StandardMaterial3D_7spj8")
 
 [node name="top_brick" type="CSGBox3D" parent="shell" unique_id=478256207]
 transform = Transform3D(-4.3712353e-07, -11.964263, 0, 10.00037, -5.22993e-07, 0, 0, 0, 10.000003, -0.05918231, 5.081792, 3.9664867)
 size = Vector3(0.07971287, 1.3976212, 0.024169922)
+material = ExtResource("1_7spj8")
 
 [node name="lights" type="Node3D" parent="." unique_id=95926576]
 
@@ -348,22 +371,27 @@ surface_material_override/0 = SubResource("StandardMaterial3D_76q71")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="pipes" unique_id=909591048]
 transform = Transform3D(3, 0, 0, 0, -4.371139e-07, -2.76, 0, 10, -1.2064343e-07, -25.301834, 14.787402, -11.052776)
 mesh = SubResource("CylinderMesh_vub1y")
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="pipes" unique_id=1776119974]
 transform = Transform3D(3, 0, 0, 0, -4.371139e-07, -2.76, 0, 10, -1.2064343e-07, -21.469156, 14.787402, -11.052776)
 mesh = SubResource("CylinderMesh_vub1y")
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="pipes" unique_id=1902491127]
 transform = Transform3D(3, 0, 0, 0, -4.371139e-07, -2.76, 0, 10, -1.2064343e-07, 28.78195, 10.691422, -11.052776)
 mesh = SubResource("CylinderMesh_vub1y")
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="pipes" unique_id=1170605405]
 transform = Transform3D(-1.3113416e-07, 10, -1.2064342e-07, 0, -4.371139e-07, -2.7599998, -2.9999998, -4.371139e-07, 5.2734916e-15, 0.23261833, 18.003082, -11.052776)
 mesh = SubResource("CylinderMesh_vub1y")
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="pipes" unique_id=1905614795]
 transform = Transform3D(-1.3113416e-07, 10, -1.2064342e-07, 0, -4.371139e-07, -2.7599998, -2.9999998, -4.371139e-07, 5.2734916e-15, 1.919096, 7.8579674, -16.970459)
 mesh = SubResource("CylinderMesh_vub1y")
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=826901269]
 transform = Transform3D(57.499752, 0, 0, 0, 11.064164, 0, 0, 0, 25.238033, 0, 12.48995, 0)
@@ -398,10 +426,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7614527, -1.2540588, 16.49
 
 [node name="Object_4" parent="dungeonbars/Sketchfab_model/root/GLTF_SceneRootNode/mdvl_dungeon_bars_01_0" parent_id_path=PackedInt32Array(892105787, 2109507170) index="0" unique_id=328031097]
 transform = Transform3D(-3.6688138e-07, 0, 5, 0, 3.605661, 0, -8.393268, 0, -2.1855695e-07, 35.63786, 7.746663, -12.8359375)
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [node name="Object_5" type="MeshInstance3D" parent="dungeonbars/Sketchfab_model/root/GLTF_SceneRootNode/mdvl_dungeon_bars_01_0" parent_id_path=PackedInt32Array(892105787, 2109507170) index="1" unique_id=1647407114]
-transform = Transform3D(8.393268, 0, 0, 0, 3.605661, 0, 0, 0, 5, -10.0636, 10.164542, -36.571526)
+transform = Transform3D(8.393268, 0, 0, 0, 3.605661, 0, 0, 0, 5, -10.0636, 10.6550455, -36.571526)
 mesh = SubResource("ArrayMesh_nqclt")
+surface_material_override/0 = ExtResource("1_7spj8")
 
 [editable path="ladder"]
 [editable path="chair"]
