@@ -17,23 +17,67 @@ background_mode = 2
 sky = SubResource("Sky_3bvwi")
 glow_enabled = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_gepqh"]
-size = Vector3(80, 0.1, 80)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_au7uu"]
-size = Vector3(80, 0.1, 80)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_fe35m"]
 size = Vector3(63, 15, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_sg0in"]
 size = Vector3(63, 15, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_gepqh"]
+size = Vector3(80, 0.1, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_au7uu"]
+size = Vector3(80, 0.1, 80)
+
 [node name="CharacterControllerTestScene" type="Node3D" unique_id=2059027252]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=809632510]
+environment = SubResource("Environment_5dnud")
 
 [node name="Player" parent="." unique_id=792214008 instance=ExtResource("1_rokcr")]
 
 [node name="LevelContainer" type="Node3D" parent="." unique_id=1563689866]
+
+[node name="SpawnPoint" type="Marker3D" parent="LevelContainer" unique_id=1126659322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8177013, 1.7037634, -6.9861693)
+
+[node name="RoomBorders" type="Node3D" parent="LevelContainer" unique_id=1044999234]
+
+[node name="Wall2" type="StaticBody3D" parent="LevelContainer/RoomBorders" unique_id=604039899]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.908125, 7, -6.1990848)
+collision_layer = 11
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/RoomBorders/Wall2" unique_id=1151587960]
+shape = SubResource("BoxShape3D_fe35m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/RoomBorders/Wall2" unique_id=340622384]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_sg0in")
+
+[node name="Wall" type="StaticBody3D" parent="LevelContainer/RoomBorders" unique_id=1493682869]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 0, 7, -6.1990848)
+collision_layer = 11
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/RoomBorders/Wall" unique_id=1344906052]
+shape = SubResource("BoxShape3D_fe35m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/RoomBorders/Wall" unique_id=1673610944]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_sg0in")
+
+[node name="Floor" type="StaticBody3D" parent="LevelContainer/RoomBorders" unique_id=1952382560]
+collision_layer = 11
+collision_mask = 20
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/RoomBorders/Floor" unique_id=600511667]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_gepqh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/RoomBorders/Floor" unique_id=1132417981]
+shape = SubResource("BoxShape3D_au7uu")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="LevelContainer" unique_id=184581214]
 transform = Transform3D(0.87693554, 0.14960678, -0.4567297, -0.14769033, 0.9882191, 0.040131792, 0.457353, 0.03226157, 0.8886999, -3.916, 3.256, 7.207)
@@ -49,7 +93,7 @@ level_container = NodePath("../..")
 shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="LevelContainer" unique_id=1897985476]
+[node name="MovingSpotLight" type="SpotLight3D" parent="LevelContainer" unique_id=1897985476]
 transform = Transform3D(-0.05803448, -0.08991216, -0.9942577, -0.19620736, 0.9775387, -0.076947406, 0.97884345, 0.19061488, -0.0743725, -7.3803167, 3.256, -2.2843513)
 light_energy = 16.0
 light_size = 0.165
@@ -57,82 +101,42 @@ shadow_enabled = true
 spot_range = 25.285
 spot_angle = 37.8
 
-[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D2" unique_id=173173742 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/MovingSpotLight" unique_id=173173742 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
 script = ExtResource("1_18wcm")
 level_container = NodePath("../..")
 shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
-[node name="SimpleMovement" type="Node" parent="LevelContainer/SpotLight3D2" unique_id=424390524]
+[node name="SimpleMovement" type="Node" parent="LevelContainer/MovingSpotLight" unique_id=424390524]
 script = ExtResource("4_ppd20")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="LevelContainer" unique_id=809632510]
-environment = SubResource("Environment_5dnud")
-
-[node name="Floor" type="StaticBody3D" parent="LevelContainer" unique_id=1952382560]
-collision_layer = 11
-collision_mask = 20
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/Floor" unique_id=600511667]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_gepqh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/Floor" unique_id=1132417981]
-shape = SubResource("BoxShape3D_au7uu")
-
-[node name="CubeObstacle" parent="LevelContainer" unique_id=1905592916 instance=ExtResource("5_7m8ql")]
+[node name="RandomPlatforms" type="Node3D" parent="LevelContainer" unique_id=1228687350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5317631, -0.024746656)
 
-[node name="Obstacle" parent="LevelContainer" unique_id=1776418333 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0852695, 1.5317631, 1.5200064)
+[node name="CubeObstacle" parent="LevelContainer/RandomPlatforms" unique_id=1905592916 instance=ExtResource("5_7m8ql")]
 
-[node name="Obstacle2" parent="LevelContainer" unique_id=1909306886 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.156523, 1.5317631, -4.7517996)
+[node name="Obstacle" parent="LevelContainer/RandomPlatforms" unique_id=1776418333 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08527, 0, 1.5447531)
 
-[node name="Obstacle3" parent="LevelContainer" unique_id=783386600 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.452465, 1.5317631, -4.7517996)
+[node name="Obstacle2" parent="LevelContainer/RandomPlatforms" unique_id=1909306886 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.156523, 0, -4.7270527)
 
-[node name="Obstacle4" parent="LevelContainer" unique_id=1510287969 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.583313, 3.9437046, -4.7517996)
+[node name="Obstacle3" parent="LevelContainer/RandomPlatforms" unique_id=783386600 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.452465, 0, -4.7270527)
 
-[node name="Obstacle5" parent="LevelContainer" unique_id=456018481 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2777319, 2.1163568, -1.6752365)
+[node name="Obstacle4" parent="LevelContainer/RandomPlatforms" unique_id=1510287969 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.583313, 2.4119415, -4.7270527)
 
-[node name="Obstacle6" parent="LevelContainer" unique_id=745161666 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.176784, 3.628408, 2.130277)
+[node name="Obstacle5" parent="LevelContainer/RandomPlatforms" unique_id=456018481 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.722268, 0.5845938, -1.6504898)
 
-[node name="Obstacle7" parent="LevelContainer" unique_id=1165397032 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8545804, 3.628408, -1.752094)
+[node name="Obstacle6" parent="LevelContainer/RandomPlatforms" unique_id=745161666 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.823216, 2.0966449, 2.1550236)
 
-[node name="Obstacle8" parent="LevelContainer" unique_id=73671073 instance=ExtResource("5_7m8ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.111099, 2.4194112, -3.023629)
+[node name="Obstacle8" parent="LevelContainer/RandomPlatforms" unique_id=73671073 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1110992, 0.8876481, -2.9988823)
 
-[node name="Wall" type="StaticBody3D" parent="LevelContainer" unique_id=1493682869]
-transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 0, 7, -6.1990848)
-collision_layer = 11
-collision_mask = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/Wall" unique_id=1344906052]
-shape = SubResource("BoxShape3D_fe35m")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/Wall" unique_id=1673610944]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_sg0in")
-
-[node name="Wall2" type="StaticBody3D" parent="LevelContainer" unique_id=604039899]
-unique_name_in_owner = true
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.908125, 7, -6.1990848)
-collision_layer = 11
-collision_mask = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/Wall2" unique_id=1151587960]
-shape = SubResource("BoxShape3D_fe35m")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/Wall2" unique_id=340622384]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_sg0in")
-
-[node name="Marker3D" type="Marker3D" parent="LevelContainer" unique_id=1126659322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8177013, 1.7037634, -6.9861693)
+[node name="Obstacle7" parent="LevelContainer/RandomPlatforms" unique_id=1165397032 instance=ExtResource("5_7m8ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1454196, 2.0966449, -1.7273474)
 
 [node name="ShadowContainer" type="Node3D" parent="." unique_id=1289339809]
