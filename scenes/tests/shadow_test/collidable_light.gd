@@ -13,12 +13,12 @@ static var meshes_surfaces : Dictionary[Mesh,PackedVector3Array]
 var shadows_infos : Dictionary[MeshInstance3D,MeshShadowInfo]
 
 func compute_mesh_shadow_info(mesh:MeshInstance3D) -> void:
+	
+	if mesh not in shadows_infos:
+		add_shadow_info(mesh)
 	if !is_point_in_light_area(mesh.global_position):
 		shadows_infos[mesh].shadow_shape.points = []
 		return
-	if mesh not in shadows_infos:
-		add_shadow_info(mesh)
-
 	shadows_infos[mesh].update_shadow(
 		mesh.global_transform,
 		meshes_surfaces[mesh.mesh],

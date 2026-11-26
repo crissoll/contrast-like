@@ -35,7 +35,6 @@ func _unique_vertices() -> PackedVector3Array:
 		var verts: PackedVector3Array = mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]
 		for v in verts:
 			seen[v] = true
-	print(seen)
 	return PackedVector3Array(seen.keys())
 
 
