@@ -9,6 +9,7 @@ extends CharacterBody3D
 @export var visuals: Node3D
 @export var animation_tree: AnimationTree
 @export var collision_shape : CollisionShape3D
+@export var initial_pos: Marker3D
 
 #endregion 
 
@@ -82,7 +83,6 @@ func get_move_direction() -> Vector3:
 	
 	if !comp_shadow.is_shadow:
 		dir = camera_rig.get_planar_basis() * Vector3(input.x, 0.0, input.y)
-		print(dir)
 	else:
 		var wall_right := up_direction.cross(comp_shadow._wall_normal)
 		dir = wall_right * input.x

@@ -1,9 +1,6 @@
 class_name CompShadow
 extends Node
 
-#TODO modify this
-@onready var initial_pos: Marker3D = $"../../LevelContainer/Marker3D"
-
 
 @export_group("Transition")
 @export var transition_time := 0.6
@@ -57,7 +54,7 @@ func _physics_process(_delta: float) -> void:
 
 #region Transition
 func _enter_shadow_form() -> void:
-	var wall := _find_wall(initial_pos.global_position, -initial_pos.global_transform.basis.z)
+	var wall := _find_wall(player.initial_pos.global_position, -player.initial_pos.global_transform.basis.z)
 	if wall.is_empty():
 		print("no wall found")
 		return
