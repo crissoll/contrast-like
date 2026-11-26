@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://da8jmhf0sdugr" path="res://scenes/player/comp_camera_handler.tscn" id="2_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://bhkad377uwbnm" path="res://scenes/player/state_machine.tscn" id="3_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://c7g5rw3652nl2" path="res://scenes/player/camera_container.tscn" id="3_vm3kk"]
+[ext_resource type="Script" uid="uid://by0d6nkuxnoss" path="res://scenes/player/collision_manager.gd" id="6_75vfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_au7uu"]
 
@@ -55,3 +56,7 @@ states = {
 4: NodePath("FallState"),
 5: NodePath("DoubleJumpState")
 }
+
+[node name="CollisionManager" type="Node" parent="." unique_id=78155631 node_paths=PackedStringArray("player")]
+script = ExtResource("6_75vfm")
+player = NodePath("..")
