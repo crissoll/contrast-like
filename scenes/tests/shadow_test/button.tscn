@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c58i5dpg5oj0i"]
+
+[ext_resource type="Script" uid="uid://dae0hojp47s32" path="res://scenes/tests/shadow_test/button.gd" id="1_oig1q"]
+[ext_resource type="Script" uid="uid://mraf84g2l7v8" path="res://scenes/tests/shadow_test/button_display.gd" id="2_jsa4l"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u25ut"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u25ut"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u25ut"]
+radius = 1.631
+
+[node name="ButtonContainer" type="RigidBody3D" unique_id=264501497]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=174050243]
+shape = SubResource("BoxShape3D_u25ut")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2022151458]
+mesh = SubResource("BoxMesh_u25ut")
+
+[node name="ButtonDisplay" type="Node3D" parent="." unique_id=71717125 node_paths=PackedStringArray("button")]
+script = ExtResource("2_jsa4l")
+button = NodePath("../Button")
+
+[node name="Labels" type="Node3D" parent="ButtonDisplay" unique_id=2122220974]
+
+[node name="ButtonLabel" type="Label3D" parent="ButtonDisplay/Labels" unique_id=10921130]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.343079e-08, 0.51541036)
+text = "ON"
+
+[node name="ButtonLabel2" type="Label3D" parent="ButtonDisplay/Labels" unique_id=336769716]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, -2.343079e-08, -0.5104867)
+text = "ON"
+
+[node name="ButtonLabel3" type="Label3D" parent="ButtonDisplay/Labels" unique_id=1334322198]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0.50370353, -2.343079e-08, -0.00095683336)
+text = "ON"
+
+[node name="ButtonLabel4" type="Label3D" parent="ButtonDisplay/Labels" unique_id=339686045]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.5052008, -2.343079e-08, -0.0009567893)
+text = "ON"
+
+[node name="Button" type="Area3D" parent="." unique_id=1094781353]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_oig1q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Button" unique_id=1247752600]
+shape = SubResource("SphereShape3D_u25ut")
