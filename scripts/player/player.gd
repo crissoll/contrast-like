@@ -5,10 +5,8 @@ extends CharacterBody3D
 @export_group("References")
 @export var camera_rig: CompCameraHandler
 @export var comp_shadow : CompShadow
-#@export var camera_target: Node3D
 @export var visuals: Node3D
 @export var animation_tree: AnimationTree
-@export var collision_shape : CollisionShape3D
 @export var initial_pos: Marker3D
 
 #endregion 
@@ -18,7 +16,7 @@ extends CharacterBody3D
 #region Movement
 @export_group("Movement")
 @export var walk_speed := 3.0
-@export var run_speed := 6.0 #not used for now
+@export var run_speed := 6.0 ## not implemented
 @export var acceleration := 20.0
 @export var deceleration := 25.0
 @export var air_acceleration := 8.0
