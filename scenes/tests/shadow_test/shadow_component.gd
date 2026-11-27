@@ -13,6 +13,8 @@ extends Node
 @export var wall_check_distance := 2.0
 @export var corner_margin := 0.1
 
+@export_group("Nodes")
+@export var wall_raycast : RayCast3D
 #TODO modify this
 @onready var light: SpotLight3D = $"../../LevelContainer/SpotLight3D"
 
@@ -32,15 +34,14 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("shadow_form"):
-		return
-	if _tween and _tween.is_running():
-		return
+	if event.is_action_pressed("shadow_form") and wall_raycast.is_colliding():
+		if _tween and _tween.is_running():
+			return
 
-	if is_shadow:
-		_exit_shadow_form()
-	else:
-		_enter_shadow_form()
+		if is_shadow:
+			_exit_shadow_form()
+		else:
+			_enter_shadow_form()
 
 
 func _physics_process(_delta: float) -> void:
@@ -54,7 +55,10 @@ func _physics_process(_delta: float) -> void:
 
 #region Transition
 func _enter_shadow_form() -> void:
-	var wall := _find_wall(player.initial_pos.global_position, -player.initial_pos.global_transform.basis.z)
+	var wall := _find_wall(
+		wall_raycast.global_position,
+		wall_raycast.to_global(wall_raycast.target_position)
+	)
 	if wall.is_empty():
 		print("no wall found")
 		return
