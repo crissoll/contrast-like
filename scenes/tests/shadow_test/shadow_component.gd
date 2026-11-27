@@ -15,9 +15,7 @@ extends Node
 
 @export_group("Nodes")
 @export var wall_raycast : RayCast3D
-#TODO modify this
-@onready var light: SpotLight3D = $"../../LevelContainer/SpotLight3D"
-
+@export var light_detection : Area3D
 var is_shadow := false
 var last_player_pos: Vector3
 var _tween: Tween
@@ -48,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 	if is_shadow and not (_tween and _tween.is_running()):
 		_stick_to_wall()
 		
-	if player.global_position.length() >= light.global_position.length() + light.spot_range :
+	if not light_detection.has_overlapping_areas():
 		if is_shadow:
 			_exit_shadow_form()
 
@@ -85,7 +83,7 @@ func _exit_shadow_form() -> void:
 	_set_player_control(false)
 
 	_tween = _new_tween()
-	_tween.tween_property(player, "global_position", last_player_pos, transition_time)
+	_tween.tween_property(player, "global_position", player.global_position+_wall_normal*0.5, transition_time)
 	_tween.tween_callback(_set_shadows_only.bind(false))
 	_tween.tween_callback(_set_player_control.bind(true))
 
