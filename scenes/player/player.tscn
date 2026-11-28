@@ -48,18 +48,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0104294, 0)
 camera_container_scene = ExtResource("3_vm3kk")
 camera_allignment_target_node = NodePath("../CameraRotationTarget")
 
-[node name="GrabDetection" type="RayCast3D" parent="CompCameraHandler/PitchPivot" parent_id_path=PackedInt32Array(2084906784, 646721837) index="0" unique_id=1752809536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0104294, 0)
-target_position = Vector3(0, 0, -1.5)
-collision_mask = 8
-debug_shape_custom_color = Color(1, 0, 0, 1)
-
 [node name="ShadowWallDetection" type="RayCast3D" parent="CompCameraHandler" unique_id=2009104693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, 0)
 target_position = Vector3(0, 0, -1.5)
 collision_mask = 8
 
 [node name="Visuals" type="Node3D" parent="." unique_id=33506075]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=929532530]
 mesh = SubResource("CapsuleMesh_au7uu")
@@ -83,7 +78,3 @@ states = {
 [node name="BodyPushbackHandler" type="Node" parent="." unique_id=78155631 node_paths=PackedStringArray("player")]
 script = ExtResource("6_75vfm")
 player = NodePath("..")
-
-[node name="GrabHandler" type="Node" parent="." unique_id=1905929218]
-
-[editable path="CompCameraHandler"]
