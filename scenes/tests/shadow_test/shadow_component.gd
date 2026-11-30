@@ -155,3 +155,7 @@ func _set_shadows_only(shadows_only: bool) -> void:
 func _set_player_control(enabled: bool) -> void:
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(enabled)
+
+func get_wall_normal_y_rotation() -> float:
+	var normal_xz := _wall_normal * Vector3(1,0,1)
+	return Vector3.FORWARD.signed_angle_to(-normal_xz, Vector3.UP)
