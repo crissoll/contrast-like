@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://d36y5xh7ylcr4" path="res://scenes/tests/shadow_test/cube_obstacle.tscn" id="5_7m8ql"]
 [ext_resource type="PackedScene" uid="uid://cne2r52x3rno8" path="res://scenes/tests/shadow_test/moving_platform_system.tscn" id="5_rokcr"]
 
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wqunc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
