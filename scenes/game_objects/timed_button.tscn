@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://he8w7hhe3onk"]
 
-[ext_resource type="Script" uid="uid://cygli71bjmvbe" path="res://scenes/tests/shadow_test/timed_button.gd" id="1_56pip"]
-[ext_resource type="Script" uid="uid://dp5dsjqss3c2c" path="res://scenes/tests/shadow_test/timed_button_display.gd" id="2_56pip"]
+[ext_resource type="Script" uid="uid://cygli71bjmvbe" path="res://scripts/game_objects/buttons/timed_button.gd" id="1_56pip"]
+[ext_resource type="Script" uid="uid://dp5dsjqss3c2c" path="res://scripts/game_objects/buttons/timed_button_display.gd" id="2_56pip"]
+
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u25ut"]
 
