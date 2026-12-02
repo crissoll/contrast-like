@@ -1,6 +1,7 @@
 class_name CompShadow
 extends Node
 
+@export_range(0,10,0.1,"how strong the player shadow is") var player_shadow_strength : float
 
 @export_group("Transition")
 @export var transition_time := 0.6
@@ -16,6 +17,11 @@ extends Node
 @export_group("Nodes")
 @export var wall_raycast : RayCast3D
 @export var light_detection : Area3D
+
+
+var shadow_light : SpotLight3D
+var shadow_light_neg : SpotLight3D
+
 var is_shadow := false
 var last_player_pos: Vector3
 var _tween: Tween
@@ -24,12 +30,24 @@ var _wall_normal := Vector3.ZERO
 var _last_valid_pos: Vector3
 var _shadow_height := 0.0
 
+const PLAYER_MESH_LAYER := 2
+const PLAYER_BIT := 1 << (PLAYER_MESH_LAYER - 1)
+
 @onready var player : Player = get_parent()
 
 func _ready() -> void:
 	last_player_pos = player.global_position
 	process_physics_priority = player.process_physics_priority + 1
-
+	
+	var orth_light : SpotLight3D = SpotLight3D.new()
+	var neg := orth_light.duplicate() as SpotLight3D
+	
+	player.add_child.call_deferred(orth_light)
+	shadow_light = orth_light
+	shadow_light_neg = neg
+	set_negative_light()
+	
+	set_shadow_strength(player_shadow_strength)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shadow_form") and wall_raycast.is_colliding():
@@ -71,6 +89,7 @@ func _enter_shadow_form() -> void:
 
 	_set_shadows_only(true)
 	_set_player_control(false)
+	_set_orthogonal_light(true)
 
 	_tween = _new_tween()
 	_tween.tween_property(player, "global_position", target, transition_time)
@@ -81,6 +100,7 @@ func _exit_shadow_form() -> void:
 	is_shadow = false
 	player.set_collision_mask_value(6,false)
 	_set_player_control(false)
+	_set_orthogonal_light(false)
 
 	_tween = _new_tween()
 	_tween.tween_property(player, "global_position", player.global_position+_wall_normal*0.5, transition_time)
@@ -139,6 +159,7 @@ func _update_wall_normal(dir : Vector3) -> void:
 	var hit := _find_wall(player.global_position, dir, wall_offset + corner_margin)
 	if not hit.is_empty():
 		_wall_normal = hit.normal
+	_set_orthogonal_light(true)
 	
 #endregion
 
@@ -146,10 +167,52 @@ func _update_wall_normal(dir : Vector3) -> void:
 func _set_shadows_only(shadows_only: bool) -> void:
 	for i in player.visuals.get_children():
 		if i is GeometryInstance3D:
-			i.cast_shadow = (
-				GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if shadows_only
-				else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-			)
+			i.cast_shadow = (GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if shadows_only else GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+			i.layers = PLAYER_BIT
+
+##Separate light instanciated behind the player: it allows to still have the animation of the player visible (decal doesn't) 
+func _set_orthogonal_light(active : bool):
+	shadow_light.visible = active
+
+	shadow_light.spot_range = _wall_normal.length() * 100
+	shadow_light.shadow_enabled = true
+	shadow_light.light_cull_mask = 0xFFFFF
+	shadow_light.shadow_caster_mask = PLAYER_BIT #the light casts only the shadows belonging to the player meshes
+	shadow_light.global_position = player.global_position + _wall_normal * 5 #distance of the light from the player
+	shadow_light.look_at(player.global_position, Vector3.UP)
+
+	_sync_negative_light()
+
+## Negative copy of the orthogonal light, without shadows.
+## It cancels the light produced by the orthogonal light everywhere,
+## except inside the player's shadow, where only the negative light
+## reaches: the result is a visible shadow with no visible light.
+## NOTE: must keep the same parameters as shadow_light
+## (range, angle, attenuation, energy...), see _sync_negative_light().
+func set_negative_light():
+	shadow_light_neg.light_negative = true
+	shadow_light_neg.shadow_enabled = false
+	shadow_light_neg.transform = Transform3D.IDENTITY
+	shadow_light.add_child(shadow_light_neg)
+
+func _sync_negative_light() -> void:
+	var n := shadow_light_neg
+	n.spot_range = shadow_light.spot_range
+	n.spot_angle = shadow_light.spot_angle
+	n.spot_attenuation = shadow_light.spot_attenuation
+	n.spot_angle_attenuation = shadow_light.spot_angle_attenuation
+	n.light_energy = shadow_light.light_energy
+	n.light_specular = shadow_light.light_specular
+	n.light_color = shadow_light.light_color
+	n.light_cull_mask = shadow_light.light_cull_mask
+	n.transform = Transform3D.IDENTITY
+	
+
+
+func set_shadow_strength(e: float) -> void:
+	shadow_light.light_energy = e
+	shadow_light_neg.light_energy = e
+	_sync_negative_light()
 
 ## blocks player during transition
 func _set_player_control(enabled: bool) -> void:
