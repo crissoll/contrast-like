@@ -6,19 +6,20 @@ signal deactivated
 
 @export var active := false
 ## for now should only be used at build time
-@export var targets : Array[Node]:
+@export var targets : Dictionary[Node,ButtonTargetResource]:
 	set(value):
 		for t in targets:
-			activated.disconnect(t.start)
-			deactivated.disconnect(t.stop)
-		targets.clear()
+			if t not in value:
+				targets[t].reset(self)
+			if value[t] != targets[t]:
+				targets[t].reset(self)
+				targets[t].setup(t,self)
+		
 		for v in value:
-			if !v.has_method("start") and !v.has_method("stop"):
-				print_debug("node ",v,"is not valid for automatic assignment")
-				continue
-			activated.connect(v.start)
-			deactivated.connect(v.stop)
-			targets.append(v)
+			if v not in targets:
+				value[v].setup(v,self)
+		
+		targets = value
 
 func activate() -> void:
 	if active == false:
@@ -33,6 +34,8 @@ func deactivate() -> void:
 	
 
 func _ready() -> void:
+	for t in targets:
+		targets[t].setup(t,self)
 	if active:
 		activated.emit()
 	else:

@@ -1,14 +1,27 @@
 [gd_scene format=3 uid="uid://he8w7hhe3onk"]
 
-[ext_resource type="Script" uid="uid://cygli71bjmvbe" path="res://scripts/game_objects/buttons/timed_button.gd" id="1_56pip"]
-[ext_resource type="Script" uid="uid://dp5dsjqss3c2c" path="res://scripts/game_objects/buttons/timed_button_display.gd" id="2_56pip"]
-
+[ext_resource type="Script" uid="uid://mraf84g2l7v8" path="res://scripts/game_objects/buttons/button_display.gd" id="1_v6v1t"]
+[ext_resource type="Script" uid="uid://dae0hojp47s32" path="res://scripts/game_objects/buttons/button.gd" id="2_v6v1t"]
+[ext_resource type="Script" uid="uid://bahqsfrpo4h5i" path="res://scripts/resources/buttons/button_target.gd" id="3_3x1e8"]
+[ext_resource type="Script" uid="uid://d20bch5ywatha" path="res://scenes/game_objects/timer_display.gd" id="4_3x1e8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u25ut"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfgue"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u25ut"]
+
+[sub_resource type="Resource" id="Resource_3x1e8"]
+script = ExtResource("3_3x1e8")
+button_activated_method = "set_on"
+button_deactivated_method = "set_off"
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
+
+[sub_resource type="Resource" id="Resource_caba3"]
+script = ExtResource("3_3x1e8")
+button_activated_method = "show_all_labels"
+button_deactivated_method = "hide_all_labels"
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_u25ut"]
 radius = 1.631
@@ -22,71 +35,83 @@ shape = SubResource("BoxShape3D_u25ut")
 material_override = SubResource("StandardMaterial3D_jfgue")
 mesh = SubResource("BoxMesh_u25ut")
 
-[node name="TimedButtonDisplay" type="Node3D" parent="." unique_id=71717125 node_paths=PackedStringArray("button")]
-script = ExtResource("2_56pip")
-button = NodePath("../TimedButton")
-
-[node name="Labels" type="Node3D" parent="TimedButtonDisplay" unique_id=2122220974]
-
-[node name="ButtonLabel" type="Label3D" parent="TimedButtonDisplay/Labels" unique_id=10921130]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.343079e-08, 0.51541036)
-text = "ON"
-
-[node name="ButtonLabel2" type="Label3D" parent="TimedButtonDisplay/Labels" unique_id=336769716]
-transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, -2.343079e-08, -0.5104867)
-text = "ON"
-
-[node name="ButtonLabel3" type="Label3D" parent="TimedButtonDisplay/Labels" unique_id=1334322198]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0.50370353, -2.343079e-08, -0.00095683336)
-text = "ON"
-
-[node name="ButtonLabel4" type="Label3D" parent="TimedButtonDisplay/Labels" unique_id=339686045]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.5052008, -2.343079e-08, -0.0009567893)
-text = "ON"
-
-[node name="TimeLabels" type="Node3D" parent="TimedButtonDisplay" unique_id=1356526895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2926879, 0)
-
-[node name="TimeLabel" type="Label3D" parent="TimedButtonDisplay/TimeLabels" unique_id=616230775]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.343079e-08, 0.51541036)
-text = "ON"
-
-[node name="TimeLabel2" type="Label3D" parent="TimedButtonDisplay/TimeLabels" unique_id=1807035520]
-transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, -2.343079e-08, -0.5104867)
-text = "ON"
-
-[node name="TimeLabel3" type="Label3D" parent="TimedButtonDisplay/TimeLabels" unique_id=269922366]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0.50370353, -2.343079e-08, -0.00095683336)
-text = "ON"
-
-[node name="TimeLabel4" type="Label3D" parent="TimedButtonDisplay/TimeLabels" unique_id=1449302703]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.5052008, -2.343079e-08, -0.0009567893)
-text = "ON"
-
-[node name="Title" type="Node3D" parent="TimedButtonDisplay" unique_id=236607686]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31951535, 0)
-
-[node name="TimeLabel" type="Label3D" parent="TimedButtonDisplay/Title" unique_id=1881223560]
-transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, -2.343079e-08, 0.51541036)
-text = "timer"
-
-[node name="TimeLabel2" type="Label3D" parent="TimedButtonDisplay/Title" unique_id=170191513]
-transform = Transform3D(-1.6, 0, -2.4159328e-07, 0, 1.6, 0, 2.4159328e-07, 0, -1.6, 0, -2.343079e-08, -0.5104867)
-text = "timer"
-
-[node name="TimeLabel3" type="Label3D" parent="TimedButtonDisplay/Title" unique_id=1520519667]
-transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, 0.50370353, -2.343079e-08, -0.00095683336)
-text = "timer"
-
-[node name="TimeLabel4" type="Label3D" parent="TimedButtonDisplay/Title" unique_id=1890521417]
-transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, -0.5052008, -2.343079e-08, -0.0009567893)
-text = "timer"
-
-[node name="TimedButton" type="Area3D" parent="." unique_id=1570017893]
+[node name="TimedButton" type="Area3D" parent="." unique_id=1570017893 node_paths=PackedStringArray("targets")]
 collision_layer = 0
 collision_mask = 4
-script = ExtResource("1_56pip")
+script = ExtResource("2_v6v1t")
+targets = {
+NodePath("TimedButtonDisplay"): SubResource("Resource_3x1e8"),
+NodePath("ButtonTimer"): SubResource("Resource_caba3")
+}
 metadata/_custom_type_script = "uid://dae0hojp47s32"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TimedButton" unique_id=1247752600]
 shape = SubResource("SphereShape3D_u25ut")
+
+[node name="ButtonTimer" type="Node3D" parent="TimedButton" unique_id=449202678 node_paths=PackedStringArray("labels")]
+script = ExtResource("4_3x1e8")
+labels = [NodePath("TimeLabels/TimeLabel"), NodePath("TimeLabels/TimeLabel2"), NodePath("TimeLabels/TimeLabel3"), NodePath("TimeLabels/TimeLabel4")]
+
+[node name="TimeLabels" type="Node3D" parent="TimedButton/ButtonTimer" unique_id=1356526895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2926879, 0)
+
+[node name="TimeLabel" type="Label3D" parent="TimedButton/ButtonTimer/TimeLabels" unique_id=616230775]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.343079e-08, 0.51541036)
+text = "ON"
+
+[node name="TimeLabel2" type="Label3D" parent="TimedButton/ButtonTimer/TimeLabels" unique_id=1807035520]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, -2.343079e-08, -0.5104867)
+text = "ON"
+
+[node name="TimeLabel3" type="Label3D" parent="TimedButton/ButtonTimer/TimeLabels" unique_id=269922366]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0.50370353, -2.343079e-08, -0.00095683336)
+text = "ON"
+
+[node name="TimeLabel4" type="Label3D" parent="TimedButton/ButtonTimer/TimeLabels" unique_id=1449302703]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.5052008, -2.343079e-08, -0.0009567893)
+text = "ON"
+
+[node name="Title" type="Node3D" parent="TimedButton" unique_id=236607686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31951535, 0)
+
+[node name="TimeLabel" type="Label3D" parent="TimedButton/Title" unique_id=1881223560]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, -2.343079e-08, 0.51541036)
+text = "timer"
+
+[node name="TimeLabel2" type="Label3D" parent="TimedButton/Title" unique_id=170191513]
+transform = Transform3D(-1.6, 0, -2.4159328e-07, 0, 1.6, 0, 2.4159328e-07, 0, -1.6, 0, -2.343079e-08, -0.5104867)
+text = "timer"
+
+[node name="TimeLabel3" type="Label3D" parent="TimedButton/Title" unique_id=1520519667]
+transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, 0.50370353, -2.343079e-08, -0.00095683336)
+text = "timer"
+
+[node name="TimeLabel4" type="Label3D" parent="TimedButton/Title" unique_id=1890521417]
+transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, -0.5052008, -2.343079e-08, -0.0009567893)
+text = "timer"
+
+[node name="TimedButtonDisplay" type="Node3D" parent="TimedButton" unique_id=324326897 node_paths=PackedStringArray("labels")]
+script = ExtResource("1_v6v1t")
+labels = [NodePath("Labels/ButtonLabel"), NodePath("Labels/ButtonLabel2"), NodePath("Labels/ButtonLabel3"), NodePath("Labels/ButtonLabel4")]
+metadata/_custom_type_script = "uid://mraf84g2l7v8"
+
+[node name="Labels" type="Node3D" parent="TimedButton/TimedButtonDisplay" unique_id=2122220974]
+
+[node name="ButtonLabel" type="Label3D" parent="TimedButton/TimedButtonDisplay/Labels" unique_id=10921130]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2.343079e-08, 0.51541036)
+text = "ON"
+
+[node name="ButtonLabel2" type="Label3D" parent="TimedButton/TimedButtonDisplay/Labels" unique_id=336769716]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, -2.343079e-08, -0.5104867)
+text = "ON"
+
+[node name="ButtonLabel3" type="Label3D" parent="TimedButton/TimedButtonDisplay/Labels" unique_id=1334322198]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0.50370353, -2.343079e-08, -0.00095683336)
+text = "ON"
+
+[node name="ButtonLabel4" type="Label3D" parent="TimedButton/TimedButtonDisplay/Labels" unique_id=339686045]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.5052008, -2.343079e-08, -0.0009567893)
+text = "ON"
+
+[connection signal="timeout" from="TimedButton/ButtonTimer" to="TimedButton" method="deactivate"]
+[connection signal="timeout" from="TimedButton/ButtonTimer" to="TimedButton/TimedButtonDisplay" method="set_off"]
