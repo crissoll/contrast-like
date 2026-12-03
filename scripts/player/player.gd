@@ -5,10 +5,9 @@ extends CharacterBody3D
 @export_group("References")
 @export var camera_rig: CompCameraHandler
 @export var comp_shadow : CompShadow
-#@export var camera_target: Node3D
 @export var visuals: Node3D
 @export var animation_tree: AnimationTree
-@export var collision_shape : CollisionShape3D
+@export var initial_pos: Marker3D
 
 #endregion 
 
@@ -17,7 +16,7 @@ extends CharacterBody3D
 #region Movement
 @export_group("Movement")
 @export var walk_speed := 3.0
-@export var run_speed := 6.0 #not used for now
+@export var run_speed := 6.0 ## not implemented
 @export var acceleration := 20.0
 @export var deceleration := 25.0
 @export var air_acceleration := 8.0
@@ -76,24 +75,16 @@ func get_move_input_vector() -> Vector2:
 
 func get_move_direction() -> Vector3:
 	var input := get_move_input_vector()
+	var dir : Vector3
 	if input == Vector2.ZERO:
 		return Vector3.ZERO
-
-	var dir: Vector3
-
-	if not comp_shadow.is_shadow:
+	
+	if !comp_shadow.is_shadow:
 		dir = camera_rig.get_planar_basis() * Vector3(input.x, 0.0, input.y)
 	else:
-		var n := comp_shadow._get_normal()
-		n.y = 0.0
-		if n.length_squared() < 0.0001:
-			# ombra su una superficie orizzontale: usa la camera
-			dir = camera_rig.get_planar_basis() * Vector3(input.x, 0.0, input.y)
-		else:
-			n = n.normalized()
-			var right := Vector3.UP.cross(n)      # stessa convenzione di CompShadow._check_inner_corner()
-			dir = right * input.x + n * input.y   # avanti (input.y < 0) = verso il muro
-
+		var wall_right := up_direction.cross(comp_shadow._wall_normal)
+		dir = wall_right * input.x
+		
 	# redundant since camera_rig doesn't rotate on y, but better safe than sorry
 	dir.y = 0.0
 	return dir.normalized()
