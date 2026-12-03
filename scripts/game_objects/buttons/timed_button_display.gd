@@ -20,4 +20,5 @@ func set_off() -> void:
 func _physics_process(delta: float) -> void:
 	if time_labels_node.visible:
 		for t in time_labels:
-			t.text = str(snappedf((button as TimedInteractableButton).timer.time_left,0.01))
+			pass
+			#t.text = str(snappedf(timer.time_left,0.01))

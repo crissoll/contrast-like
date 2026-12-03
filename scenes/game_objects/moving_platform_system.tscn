@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c126jbk62rr7m" path="res://scripts/game_objects/utilities/move_body_toward_target.gd" id="2_jfgue"]
 [ext_resource type="PackedScene" uid="uid://c58i5dpg5oj0i" path="res://scenes/game_objects/button.tscn" id="3_xd7ym"]
 [ext_resource type="PackedScene" uid="uid://he8w7hhe3onk" path="res://scenes/game_objects/timed_button.tscn" id="4_jfgue"]
+[ext_resource type="Script" uid="uid://bahqsfrpo4h5i" path="res://scripts/resources/buttons/button_target.gd" id="4_tuh5a"]
 
 [sub_resource type="Curve3D" id="Curve3D_18wcm"]
 _data = {
@@ -15,6 +16,32 @@ point_count = 5
 [sub_resource type="BoxShape3D" id="BoxShape3D_u25ut"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u25ut"]
+
+[sub_resource type="Resource" id="Resource_tuh5a"]
+script = ExtResource("4_tuh5a")
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
+
+[sub_resource type="Resource" id="Resource_4k0r5"]
+script = ExtResource("4_tuh5a")
+button_activated_method = "set_on"
+button_deactivated_method = "set_off"
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
+
+[sub_resource type="Resource" id="Resource_3x1e8"]
+script = ExtResource("4_tuh5a")
+button_activated_method = "set_on"
+button_deactivated_method = "set_off"
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
+
+[sub_resource type="Resource" id="Resource_caba3"]
+script = ExtResource("4_tuh5a")
+button_activated_method = "show_all_labels"
+button_deactivated_method = "hide_all_labels"
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
+
+[sub_resource type="Resource" id="Resource_tjcwi"]
+script = ExtResource("4_tuh5a")
+metadata/_custom_type_script = "uid://bahqsfrpo4h5i"
 
 [node name="Path3D" type="Path3D" unique_id=1097927462]
 curve = SubResource("Curve3D_18wcm")
@@ -45,14 +72,24 @@ target = NodePath("../../MovingPathFollow3D")
 [node name="Button" parent="." unique_id=1094781353 instance=ExtResource("3_xd7ym")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.773931, 0, 3.184772)
 
+[node name="ButtonDisplay" parent="Button" index="2" unique_id=71717125 node_paths=PackedStringArray("labels")]
+labels = [NodePath("Labels/ButtonLabel"), NodePath("Labels/ButtonLabel2"), NodePath("Labels/ButtonLabel3"), NodePath("Labels/ButtonLabel4")]
+
 [node name="Button" parent="Button" index="3" unique_id=1094781353 node_paths=PackedStringArray("targets")]
-targets = [NodePath("../../MovingPathFollow3D")]
+targets = {
+NodePath("../../MovingPathFollow3D"): SubResource("Resource_tuh5a"),
+NodePath("../ButtonDisplay"): SubResource("Resource_4k0r5")
+}
 
 [node name="TimedButton" parent="." unique_id=1570017893 instance=ExtResource("4_jfgue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6834245, 1.1329544, 0.6410099)
 
-[node name="TimedButton" parent="TimedButton" index="3" unique_id=1570017893 node_paths=PackedStringArray("targets")]
-targets = [NodePath("../../MovingPathFollow3D")]
+[node name="TimedButton" parent="TimedButton" index="2" unique_id=1570017893 node_paths=PackedStringArray("targets")]
+targets = {
+NodePath("TimedButtonDisplay"): SubResource("Resource_3x1e8"),
+NodePath("ButtonTimer"): SubResource("Resource_caba3"),
+NodePath("../../MovingPathFollow3D"): SubResource("Resource_tjcwi")
+}
 
 [editable path="Button"]
 [editable path="TimedButton"]
