@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://4yu0rqcar1r7" path="res://scenes/tests/shadow_test/simple_light_movement.gd" id="4_ppd20"]
 [ext_resource type="PackedScene" uid="uid://d36y5xh7ylcr4" path="res://scenes/game_objects/cube_obstacle.tscn" id="5_7m8ql"]
 [ext_resource type="PackedScene" uid="uid://cne2r52x3rno8" path="res://scenes/game_objects/moving_platform_system.tscn" id="5_rokcr"]
+[ext_resource type="PackedScene" path="res://scenes/game_objects/draggable_block.tscn" id="6_drag"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wqunc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -160,5 +161,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1454196, 2.0966449, -1.727
 
 [node name="MovingPlatformSystem" parent="LevelContainer" unique_id=1097927462 instance=ExtResource("5_rokcr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.733165, 0.81257105, 0.7825384)
+
+[node name="DraggableBlock" parent="LevelContainer" instance=ExtResource("6_drag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2, -5)
 
 [node name="ShadowContainer" type="Node3D" parent="." unique_id=1289339809]
