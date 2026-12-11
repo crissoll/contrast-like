@@ -1,33 +1,34 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cyhfcx5co1amc"]
 
-[ext_resource type="Script" path="res://scripts/game_objects/draggable_block/draggable_block.gd" id="1_drag"]
+[ext_resource type="Script" uid="uid://cgv64xp4v774k" path="res://scripts/game_objects/draggable_block/draggable_block.gd" id="1_drag"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_drag"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drag"]
-albedo_color = Color(0.55, 0.15, 0.85, 1)
+albedo_color = Color(0.32941177, 0.8784314, 0.40784314, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_drag"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_drag"]
 radius = 1.4
 
-[node name="DraggableBlock" type="RigidBody3D"]
+[node name="DraggableBlock" type="RigidBody3D" unique_id=2126530474]
 mass = 3.0
 can_sleep = false
 script = ExtResource("1_drag")
+base_color = Color(0, 0.5764706, 0.3529412, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=505856687]
 shape = SubResource("BoxShape3D_drag")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1197444117]
 material_override = SubResource("StandardMaterial3D_drag")
 mesh = SubResource("BoxMesh_drag")
 
-[node name="GrabArea" type="Area3D" parent="."]
+[node name="GrabArea" type="Area3D" parent="." unique_id=1397027060]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=291359892]
 shape = SubResource("SphereShape3D_drag")

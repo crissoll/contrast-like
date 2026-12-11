@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dggqd7qmgkdq0" path="res://scenes/player/player.tscn" id="1_41clj"]
 [ext_resource type="Script" uid="uid://dwb4ubwmjmbbe" path="res://scripts/game_objects/collidable_light/collidable_light.gd" id="2_w6dyu"]
 [ext_resource type="PackedScene" uid="uid://d36y5xh7ylcr4" path="res://scenes/game_objects/cube_obstacle.tscn" id="4_mp4e1"]
-[ext_resource type="PackedScene" path="res://scenes/game_objects/draggable_block.tscn" id="6_3sik5"]
+[ext_resource type="PackedScene" uid="uid://cyhfcx5co1amc" path="res://scenes/game_objects/draggable_block.tscn" id="6_3sik5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0blxa"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -23,8 +23,20 @@ size = Vector3(63, 15, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_7bpet"]
 size = Vector3(46.024414, 15, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ua24l"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w6dyu"]
+albedo_color = Color(0, 1, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_l8phs"]
-size = Vector3(80, 0.1, 80)
+size = Vector3(80, 0.1, 40.112183)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41clj"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6idkf"]
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8a78p"]
 size = Vector3(80, 0.1, 80)
@@ -34,9 +46,8 @@ size = Vector3(80, 0.1, 80)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1941096367]
 environment = SubResource("Environment_fepwx")
 
-[node name="Player" parent="." unique_id=792214008 node_paths=PackedStringArray("initial_pos") instance=ExtResource("1_41clj")]
+[node name="Player" parent="." unique_id=792214008 instance=ExtResource("1_41clj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1812983, 0)
-initial_pos = NodePath("")
 
 [node name="LevelContainer" type="Node3D" parent="." unique_id=1281679554]
 
@@ -58,6 +69,7 @@ shape = SubResource("BoxShape3D_584ws")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.487793, 0, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_7bpet")
+surface_material_override/0 = SubResource("StandardMaterial3D_ua24l")
 
 [node name="Wall" type="StaticBody3D" parent="LevelContainer/RoomBorders" unique_id=1994218465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -20.199085)
@@ -70,6 +82,7 @@ shape = SubResource("BoxShape3D_584ws")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/RoomBorders/Wall" unique_id=1513301220]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_7bpet")
+surface_material_override/0 = SubResource("StandardMaterial3D_w6dyu")
 
 [node name="Floor" type="StaticBody3D" parent="LevelContainer/RoomBorders" unique_id=820347747]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
@@ -77,9 +90,16 @@ collision_layer = 11
 collision_mask = 20
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/RoomBorders/Floor" unique_id=1615250055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21537209, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21537209, -19.943909)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_l8phs")
+surface_material_override/0 = SubResource("StandardMaterial3D_41clj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelContainer/RoomBorders/Floor/MeshInstance3D" unique_id=1024192886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40.713547)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_l8phs")
+surface_material_override/0 = SubResource("StandardMaterial3D_6idkf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LevelContainer/RoomBorders/Floor" unique_id=2102371919]
 shape = SubResource("BoxShape3D_8a78p")
@@ -91,16 +111,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5317631, -0.024746656)
 transform = Transform3D(8, 0, 0, 0, 9.91, 0, 0, 0, 3, -18.07909, 3.0161076, -18.27445)
 
 [node name="DraggableBlock" parent="LevelContainer" unique_id=1145505051 instance=ExtResource("6_3sik5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.176119, 1.8539581, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.765301, 1, -11.067407)
 
 [node name="DraggableBlock2" parent="LevelContainer" unique_id=1741203562 instance=ExtResource("6_3sik5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.999832, 3.7079163, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.085202, 1, -9.369736)
 
 [node name="DraggableBlock3" parent="LevelContainer" unique_id=227235172 instance=ExtResource("6_3sik5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4218254, 7.4158325, -9.780481)
+transform = Transform3D(0.9999963, 0.0022153787, -0.001567859, -0.002216106, 0.99999744, -0.00045912885, 0.001566831, 0.00046262503, 0.9999987, -12.49621, 11.723993, -18.536575)
+
+[node name="DraggableBlock5" parent="LevelContainer" unique_id=612301021 instance=ExtResource("6_3sik5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.093092, 0.9326134, -12.872129)
 
 [node name="DraggableBlock4" parent="LevelContainer" unique_id=2114639572 instance=ExtResource("6_3sik5")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.6476364, 14.831665, 12.567777)
+transform = Transform3D(0.55952084, 0, 0.82881624, 0, 1, 0, -0.82881624, 0, 0.55952084, 17.372963, 1, -6.0618935)
+base_color = Color(0.95686275, 0.47843137, 0, 0.72156864)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="LevelContainer/DraggableBlock4" unique_id=1092172219]
 transform = Transform3D(0.5, 0, 0, 0, 0.4330127, -0.25, 0, 0.25, 0.4330127, 0, -1, -1)
@@ -114,6 +138,22 @@ spot_angle = 45.2
 script = ExtResource("2_w6dyu")
 level_container = NodePath("../../..")
 shadow_container = NodePath("../../../../ShadowContainer")
+light = NodePath("..")
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="LevelContainer" unique_id=2051909055]
+transform = Transform3D(0.9503803, 0.2850195, 0.124664366, -0.31097838, 0.85965973, 0.40531173, 0.00835281, -0.4239682, 0.9056386, -11.134891, 12.923478, -8.445195)
+light_color = Color(1, 0.90588236, 0.67058825, 1)
+light_energy = 16.0
+light_size = 0.165
+shadow_enabled = true
+spot_range = 13.786
+spot_attenuation = 0.18
+spot_angle = 40.8
+
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D2" unique_id=461495451 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
+script = ExtResource("2_w6dyu")
+level_container = NodePath("../..")
+shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
 [node name="ShadowContainer" type="Node3D" parent="." unique_id=2038499188]
