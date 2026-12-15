@@ -3,3 +3,4 @@
 /android/
 .editorconfig
 .DS_Store
+*.tmp
