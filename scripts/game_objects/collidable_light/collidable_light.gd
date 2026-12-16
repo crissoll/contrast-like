@@ -1,11 +1,20 @@
 class_name CollidableLight
 extends Node3D
 
-@export var level_container : Node3D
-@export var shadow_container : Node3D
+
 @export var max_ray_length := 1000.0
 
-@export var light : Light3D
+## if left at null, it will try using its parent as a light
+@export var light : Light3D :
+	get():
+		if light == null:
+			if get_parent() is Light3D:
+				light = get_parent()
+			else:
+				printerr("No valid light could be found! this node will be disabled")
+				queue_free()
+				return null
+		return light
 
 var transform_change_tracker: TransformChangeTracker
 
@@ -30,7 +39,7 @@ func compute_mesh_shadow_info(mesh:MeshInstance3D) -> void:
 func add_shadow_info(mesh:MeshInstance3D) -> void:
 	add_mesh_surface(mesh.mesh)
 	var mesh_shadow_info := MeshShadowInfo.new()
-	shadow_container.add_child(mesh_shadow_info.shadow_body)
+	LevelHandler.shadows_container.add_child(mesh_shadow_info.shadow_body)
 	shadows_infos[mesh] = mesh_shadow_info
 	
 
@@ -56,20 +65,32 @@ var light_area: Area3D = (func() -> Area3D:
 	
 	
 	if light is SpotLight3D:
-		var shape := ConvexPolygonShape3D.new()
-		var points := PackedVector3Array()
-		var base :float = light.spot_range * tan(deg_to_rad(light.spot_angle))
-		points.append(Vector3.ZERO)
-		for t in range(0,20):
-			var angle := PI/10 * t
-			points.append(Vector3(base*cos(angle),base*sin(angle),-light.spot_range))
-		shape.points = points
-		collision_shape.shape = shape
+		_set_shape_as_cone(collision_shape)
+	elif light is OmniLight3D:
+		_set_shape_as_sphere(collision_shape)
+		
 	add_child(_light_area)
 	return _light_area
 	).call()
-	
+
+func _set_shape_as_sphere(collision_shape:CollisionShape3D) -> void:
+	var shape := SphereShape3D.new()
+	shape.radius = (light as OmniLight3D).omni_range
+	collision_shape.shape = shape
+
+func _set_shape_as_cone(collision_shape:CollisionShape3D) -> void:
+	var shape := ConvexPolygonShape3D.new()
+	var points := PackedVector3Array()
+	var base :float = light.spot_range * tan(deg_to_rad(light.spot_angle))
+	points.append(Vector3.ZERO)
+	for t in range(0,20):
+		var angle := PI/10 * t
+		points.append(Vector3(base*cos(angle),base*sin(angle),-light.spot_range))
+	shape.points = points
+	collision_shape.shape = shape
+
 func _ready() -> void:
+	
 	var transform_notifier := TransformNotifier.new()
 	transform_notifier.transform_changed.connect(_on_transform_notifier_transform_changed)
 	add_child(transform_notifier)
@@ -77,9 +98,10 @@ func _ready() -> void:
 	add_child(transform_change_tracker)
 	transform_change_tracker.node_transform_changed.connect(compute_mesh_shadow_info)
 	
+	await LevelHandler.setted_up
 	
 	var meshes : Array[MeshInstance3D]
-	meshes.assign(level_container.find_children("*","MeshInstance3D",true))
+	meshes.assign(LevelHandler.level_container.find_children("*","MeshInstance3D",true))
 	for mesh in meshes:
 		if mesh.cast_shadow == GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_OFF:
 			continue
