@@ -50,7 +50,7 @@ func _ready() -> void:
 	shadow_light_neg = neg
 	set_negative_light()
 	
-	#set_shadow_strength(player_shadow_strength)
+	set_shadow_strength(player_shadow_strength)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shadow_form") and wall_raycast.is_colliding():
@@ -213,10 +213,10 @@ func _sync_negative_light() -> void:
 	
 
 
-#func set_shadow_strength(e: float) -> void:
-	#shadow_light.light_energy = e
-	#shadow_light_neg.light_energy = e
-	#_sync_negative_light()
+func set_shadow_strength(e: float) -> void:
+	shadow_light.light_energy = e
+	shadow_light_neg.light_energy = e
+	_sync_negative_light()
 
 ## blocks player during transition
 func _set_player_control(enabled: bool) -> void:
@@ -228,8 +228,8 @@ func get_wall_normal_y_rotation() -> float:
 	return Vector3.FORWARD.signed_angle_to(-normal_xz, Vector3.UP)
 
 
-func _on_light_sensor_3d_light_level_updated(luminance: float) -> void:
-	print(luminance)
-	shadow_light.light_energy = luminance * 10
-	shadow_light_neg.light_energy = luminance * 10
-	_sync_negative_light()
+#func _on_light_sensor_3d_light_level_updated(luminance: float) -> void:
+	#print(luminance)
+	#shadow_light.light_energy = luminance * 10
+	#shadow_light_neg.light_energy = luminance * 10
+	#_sync_negative_light()

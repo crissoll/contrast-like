@@ -365,7 +365,7 @@ script = ExtResource("3_ka0x8")
 light = NodePath("..")
 
 [node name="Obstacle" parent="LevelContainer" unique_id=1905592916 instance=ExtResource("13_2xvwx")]
-transform = Transform3D(0.79518354, 0, 0, 0, 22.160666, 0, 0, 0, 46.586, -27.534174, 6.3667965, -3.833582)
+transform = Transform3D(0.79518354, 0, 0, 0, 22.160666, 0, 0, 0, 46.586, -20.821093, 6.3667965, -3.833582)
 collision_layer = 11
 collision_mask = 5
 
@@ -375,6 +375,7 @@ material_override = ExtResource("1_7spj8")
 mesh = SubResource("BoxMesh_tjnvv")
 
 [node name="CollisionShape3D" parent="LevelContainer/Obstacle" index="1" unique_id=1603713878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.043903, 0, 0)
 shape = SubResource("BoxShape3D_qeidb")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=350227890]

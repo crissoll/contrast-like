@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://bdtwpreb0uelo" path="res://scripts/player/shadow_component.gd" id="2_p47bc"]
 [ext_resource type="PackedScene" uid="uid://da8jmhf0sdugr" path="res://scenes/player/comp_camera_handler.tscn" id="2_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://bhkad377uwbnm" path="res://scenes/player/state_machine.tscn" id="3_t0fl0"]
-[ext_resource type="PackedScene" uid="uid://bt8ngy3l5t6rx" path="res://assets/meshes/puppet.glb" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://fc4pdd0kfhlr" path="res://addons/light_sensor_3d/light_sensor_3d.gd" id="6_0owmy"]
 [ext_resource type="Script" uid="uid://by0d6nkuxnoss" path="res://scripts/player/collision_manager.gd" id="6_75vfm"]
 
@@ -85,22 +84,13 @@ states = {
 5: NodePath("DoubleJumpState")
 }
 
-[node name="puppet" parent="." unique_id=1403241794 instance=ExtResource("5_p47bc")]
-transform = Transform3D(1, 0, 0, 0, 0.50393003, 0, 0, 0, 1, 0.60775703, 1.0936067, 2.224321)
-visible = false
-
-[node name="Circle" parent="puppet" index="0" unique_id=1100992813]
-transform = Transform3D(0.5078343, 0, 0, 0, 1.7292937, 0, 0, 0, 0.98413056, -0.5935674, 3.3586648, -1.9457349)
-
-[node name="Cylinder" parent="puppet" index="1" unique_id=1295764164]
-transform = Transform3D(0.18460041, 0, 0, 0, 1.7292937, 0, 0, 0, 0.21054596, -0.5935674, 0.23071957, -2.1869621)
-
 [node name="BodyPushbackHandler" type="Node" parent="." unique_id=78155631 node_paths=PackedStringArray("player")]
 script = ExtResource("6_75vfm")
 player = NodePath("..")
 
 [node name="LightSensor3D" type="Node3D" parent="." unique_id=1802607960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1855633, 0)
+visible = false
 script = ExtResource("6_0owmy")
 layer = 524288
 enable_subviewport_debug = true
@@ -113,5 +103,3 @@ autostart = true
 
 [connection signal="light_level_updated" from="LightSensor3D" to="CompShadow" method="_on_light_sensor_3d_light_level_updated"]
 [connection signal="timeout" from="LightSensor3D/Timer" to="LightSensor3D" method="_on_timer_timeout"]
-
-[editable path="puppet"]
