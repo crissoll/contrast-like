@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://4yu0rqcar1r7" path="res://scenes/tests/shadow_test/simple_light_movement.gd" id="4_ppd20"]
 [ext_resource type="PackedScene" uid="uid://d36y5xh7ylcr4" path="res://scenes/game_objects/cube_obstacle.tscn" id="5_7m8ql"]
 [ext_resource type="PackedScene" uid="uid://cne2r52x3rno8" path="res://scenes/game_objects/moving_platform_system.tscn" id="5_rokcr"]
+[ext_resource type="PackedScene" path="res://scenes/game_objects/draggable_block.tscn" id="6_drag"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wqunc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -96,10 +97,11 @@ shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="LevelContainer" unique_id=2017077366]
-transform = Transform3D(0.97731745, 0.14960673, 0.14989501, -0.14285226, 0.9882191, -0.05492016, -0.1563456, 0.032261573, 0.98717546, 10.828418, 0.8989165, 11.033456)
+transform = Transform3D(0.8673959, 0.09827622, -0.4878178, -0.14285226, 0.9882191, -0.054920133, 0.4766735, 0.11732336, 0.8712162, 1.5345049, 6.5300426, 9.592452)
 light_energy = 16.0
 light_size = 0.165
 shadow_enabled = true
+shadow_caster_mask = 4294967293
 spot_range = 25.285
 spot_angle = 37.8
 
@@ -110,10 +112,11 @@ shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
 [node name="MovingSpotLight" type="SpotLight3D" parent="LevelContainer" unique_id=1897985476]
-transform = Transform3D(-0.05803448, -0.08991216, -0.9942577, -0.19620736, 0.9775387, -0.076947406, 0.97884345, 0.19061488, -0.0743725, -7.056932, -0.2598877, -2.969931)
+transform = Transform3D(-0.058034487, -0.08991217, -0.99425745, -0.19620739, 0.97753865, -0.0769477, 0.97884357, 0.19061504, -0.07437238, -7.056932, 0.29361343, -2.969931)
 light_energy = 16.0
 light_size = 0.165
 shadow_enabled = true
+shadow_caster_mask = 4294967293
 spot_range = 25.285
 spot_angle = 37.8
 
@@ -160,5 +163,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1454196, 2.0966449, -1.727
 
 [node name="MovingPlatformSystem" parent="LevelContainer" unique_id=1097927462 instance=ExtResource("5_rokcr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.733165, 0.81257105, 0.7825384)
+
+[node name="DraggableBlock" parent="LevelContainer" instance=ExtResource("6_drag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2, -5)
 
 [node name="ShadowContainer" type="Node3D" parent="." unique_id=1289339809]

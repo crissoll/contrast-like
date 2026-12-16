@@ -70,6 +70,8 @@ func update_timers(delta: float) -> void:
 
 #region Inputs
 func get_move_input_vector() -> Vector2:
+	if comp_shadow.is_shadow:
+		return Vector2(Input.get_axis("move_left", "move_right"), 0)
 	return Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 
 
@@ -83,8 +85,7 @@ func get_move_direction() -> Vector3:
 		dir = camera_rig.get_planar_basis() * Vector3(input.x, 0.0, input.y)
 	else:
 		var wall_right := up_direction.cross(comp_shadow._wall_normal)
-		dir = wall_right * input.x
-		
+		dir = wall_right * input.x 
 	# redundant since camera_rig doesn't rotate on y, but better safe than sorry
 	dir.y = 0.0
 	return dir.normalized()
