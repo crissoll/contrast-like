@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://4yu0rqcar1r7" path="res://scenes/tests/shadow_test/simple_light_movement.gd" id="4_ppd20"]
 [ext_resource type="PackedScene" uid="uid://d36y5xh7ylcr4" path="res://scenes/game_objects/cube_obstacle.tscn" id="5_7m8ql"]
 [ext_resource type="PackedScene" uid="uid://cne2r52x3rno8" path="res://scenes/game_objects/moving_platform_system.tscn" id="5_rokcr"]
+[ext_resource type="Script" uid="uid://e1qjtl1jbht7" path="res://scripts/level_specifier.gd" id="6_18wcm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wqunc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -89,10 +90,8 @@ shadow_enabled = true
 spot_range = 25.285
 spot_angle = 37.8
 
-[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D" unique_id=304892773 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D" unique_id=304892773 node_paths=PackedStringArray("light")]
 script = ExtResource("1_18wcm")
-level_container = NodePath("../..")
-shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="LevelContainer" unique_id=2017077366]
@@ -103,10 +102,8 @@ shadow_enabled = true
 spot_range = 25.285
 spot_angle = 37.8
 
-[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D2" unique_id=1917834039 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D2" unique_id=1917834039 node_paths=PackedStringArray("light")]
 script = ExtResource("1_18wcm")
-level_container = NodePath("../..")
-shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
 [node name="MovingSpotLight" type="SpotLight3D" parent="LevelContainer" unique_id=1897985476]
@@ -117,10 +114,8 @@ shadow_enabled = true
 spot_range = 25.285
 spot_angle = 37.8
 
-[node name="CollidableLight" type="Node3D" parent="LevelContainer/MovingSpotLight" unique_id=173173742 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/MovingSpotLight" unique_id=173173742 node_paths=PackedStringArray("light")]
 script = ExtResource("1_18wcm")
-level_container = NodePath("../..")
-shadow_container = NodePath("../../../ShadowContainer")
 light = NodePath("..")
 
 [node name="SimpleMovement" type="Node" parent="LevelContainer/MovingSpotLight" unique_id=424390524]
@@ -161,4 +156,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1454196, 2.0966449, -1.727
 [node name="MovingPlatformSystem" parent="LevelContainer" unique_id=1097927462 instance=ExtResource("5_rokcr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.733165, 0.81257105, 0.7825384)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="LevelContainer" unique_id=1675471592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.013241, 0, 19.63579)
+light_energy = 6.408
+omni_range = 13.086
+
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/OmniLight3D" unique_id=1950624790]
+script = ExtResource("1_18wcm")
+metadata/_custom_type_script = "uid://dwb4ubwmjmbbe"
+
 [node name="ShadowContainer" type="Node3D" parent="." unique_id=1289339809]
+
+[node name="LevelSpecifier" type="Node" parent="." unique_id=1923128273 node_paths=PackedStringArray("level_container", "shadows_container")]
+script = ExtResource("6_18wcm")
+level_container = NodePath("../LevelContainer")
+shadows_container = NodePath("../ShadowContainer")
