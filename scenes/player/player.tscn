@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://da8jmhf0sdugr" path="res://scenes/player/comp_camera_handler.tscn" id="2_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://bhkad377uwbnm" path="res://scenes/player/state_machine.tscn" id="3_t0fl0"]
 [ext_resource type="PackedScene" uid="uid://bt8ngy3l5t6rx" path="res://assets/meshes/puppet.glb" id="5_p47bc"]
+[ext_resource type="Script" uid="uid://fc4pdd0kfhlr" path="res://addons/light_sensor_3d/light_sensor_3d.gd" id="6_0owmy"]
 [ext_resource type="Script" uid="uid://by0d6nkuxnoss" path="res://scripts/player/collision_manager.gd" id="6_75vfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_au7uu"]
@@ -16,6 +17,8 @@ radius = 0.57373047
 
 [sub_resource type="BoxMesh" id="BoxMesh_au7uu"]
 size = Vector3(0.03314209, 0.24316406, 0.75161743)
+
+[sub_resource type="Environment" id="Environment_6idkf"]
 
 [node name="Player" type="CharacterBody3D" unique_id=792214008 node_paths=PackedStringArray("camera_rig", "comp_shadow", "visuals")]
 collision_layer = 4
@@ -38,10 +41,12 @@ collision_mask = 64
 shape = SubResource("CapsuleShape3D_75vfm")
 debug_color = Color(1, 1, 0, 0.41960785)
 
-[node name="CompShadow" type="Node" parent="." unique_id=2037517100 node_paths=PackedStringArray("wall_raycast", "light_detection")]
+[node name="CompShadow" type="Node" parent="." unique_id=2037517100 node_paths=PackedStringArray("wall_raycast", "light_detection", "sensor")]
 script = ExtResource("2_p47bc")
+player_shadow_strength = 3.0
 wall_raycast = NodePath("../CompCameraHandler/ShadowWallDetection")
 light_detection = NodePath("../LightDetection")
+sensor = NodePath("../LightSensor3D")
 
 [node name="CompCameraHandler" parent="." unique_id=2084906784 node_paths=PackedStringArray("camera_allignment_target_node", "shadow_comp") instance=ExtResource("2_t0fl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0104294, 0)
@@ -57,10 +62,14 @@ collision_mask = 8
 [node name="Visuals" type="Node3D" parent="." unique_id=33506075]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=929532530]
+layers = 2
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_au7uu")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Visuals" unique_id=306993473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015533447, 0.8944564, 0.36512756)
+layers = 2
+cast_shadow = 0
 mesh = SubResource("BoxMesh_au7uu")
 
 [node name="CameraRotationTarget" type="Node3D" parent="." unique_id=993911557]
@@ -90,3 +99,17 @@ script = ExtResource("6_75vfm")
 player = NodePath("..")
 
 [editable path="puppet"]
+[node name="LightSensor3D" type="Node3D" parent="." unique_id=1802607960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1855633, 0)
+script = ExtResource("6_0owmy")
+layer = 524288
+enable_subviewport_debug = true
+environment_override = SubResource("Environment_6idkf")
+metadata/_custom_type_script = "uid://fc4pdd0kfhlr"
+
+[node name="Timer" type="Timer" parent="LightSensor3D" unique_id=1105970282]
+wait_time = 0.25
+autostart = true
+
+[connection signal="light_level_updated" from="LightSensor3D" to="CompShadow" method="_on_light_sensor_3d_light_level_updated"]
+[connection signal="timeout" from="LightSensor3D/Timer" to="LightSensor3D" method="_on_timer_timeout"]
