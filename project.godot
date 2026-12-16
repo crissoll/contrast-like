@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ContrastLike"
-run/main_scene="uid://drxjy07550842"
+run/main_scene="uid://d4ld5wf4vkq2s"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

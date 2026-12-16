@@ -18,6 +18,7 @@ extends Node
 @export var wall_raycast : RayCast3D
 @export var light_detection : Area3D
 @export var sensor: LightSensor3D 
+@export var collision : CollisionShape3D
 
 
 var shadow_light : SpotLight3D
@@ -92,6 +93,7 @@ func _enter_shadow_form() -> void:
 	_set_shadows_only(true)
 	_set_player_control(false)
 	_set_orthogonal_light(true)
+
 
 	_tween = _new_tween()
 	_tween.tween_property(player, "global_position", target, transition_time)
