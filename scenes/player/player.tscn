@@ -40,12 +40,13 @@ collision_mask = 64
 shape = SubResource("CapsuleShape3D_75vfm")
 debug_color = Color(1, 1, 0, 0.41960785)
 
-[node name="CompShadow" type="Node" parent="." unique_id=2037517100 node_paths=PackedStringArray("wall_raycast", "light_detection", "sensor")]
+[node name="CompShadow" type="Node" parent="." unique_id=2037517100 node_paths=PackedStringArray("wall_raycast", "light_detection", "sensor", "collision")]
 script = ExtResource("2_p47bc")
 player_shadow_strength = 3.0
 wall_raycast = NodePath("../CompCameraHandler/ShadowWallDetection")
 light_detection = NodePath("../LightDetection")
 sensor = NodePath("../LightSensor3D")
+collision = NodePath("../CollisionShape3D")
 
 [node name="CompCameraHandler" parent="." unique_id=2084906784 node_paths=PackedStringArray("camera_allignment_target_node", "shadow_comp") instance=ExtResource("2_t0fl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0104294, 0)
@@ -89,6 +90,7 @@ player = NodePath("..")
 
 [node name="LightSensor3D" type="Node3D" parent="." unique_id=1802607960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1855633, 0)
+visible = false
 script = ExtResource("6_0owmy")
 layer = 524288
 enable_subviewport_debug = true

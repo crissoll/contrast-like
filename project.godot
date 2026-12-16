@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ContrastLike"
-run/main_scene="uid://drxjy07550842"
+run/main_scene="uid://d4ld5wf4vkq2s"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -122,3 +122,8 @@ drag_object={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+environment/volumetric_fog/volume_size=128
+environment/volumetric_fog/volume_depth=128
+environment/volumetric_fog/use_filter=0
