@@ -506,7 +506,7 @@ surface_material_override/0 = ExtResource("1_7spj8")
 [node name="shelf" parent="imported_assets" unique_id=2027903994 instance=ExtResource("9_w7vku")]
 
 [node name="Object_4" parent="imported_assets/shelf/Sketchfab_model/root/GLTF_SceneRootNode/mdvl_interiors_shelf_01_0" parent_id_path=PackedInt32Array(2027903994, 63625280) index="0" unique_id=1749466774]
-transform = Transform3D(-0.96322906, 0, 9.953503, 0, 10.000001, 0, -9.953503, 0, -0.96322906, 4.904455, 8.375198, -5.5580425)
+transform = Transform3D(-0.96322906, 0, 9.953503, 0, 10.000001, 0, -9.953503, 0, -0.96322906, -39.975327, 8.375198, -26.506947)
 material_override = ExtResource("1_7spj8")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1441505207]
