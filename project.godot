@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 [autoload]
 
 Utils="*uid://bj66ihdvq6khp"
+LevelHandler="*uid://nf32tuf3jhr7"
 
 [display]
 
