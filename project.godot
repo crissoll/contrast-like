@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ContrastLike"
-run/main_scene="uid://86kgiawf3qcs"
+run/main_scene="uid://drxjy07550842"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -22,6 +22,10 @@ Utils="*uid://bj66ihdvq6khp"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/light_sensor_3d/plugin.cfg")
 
 [global_group]
 

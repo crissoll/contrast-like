@@ -17,6 +17,7 @@ extends Node
 @export_group("Nodes")
 @export var wall_raycast : RayCast3D
 @export var light_detection : Area3D
+@export var sensor: LightSensor3D 
 
 
 var shadow_light : SpotLight3D
@@ -36,6 +37,7 @@ const PLAYER_BIT := 1 << (PLAYER_MESH_LAYER - 1)
 @onready var player : Player = get_parent()
 
 func _ready() -> void:
+	
 	last_player_pos = player.global_position
 	process_physics_priority = player.process_physics_priority + 1
 	
@@ -47,7 +49,7 @@ func _ready() -> void:
 	shadow_light_neg = neg
 	set_negative_light()
 	
-	set_shadow_strength(player_shadow_strength)
+	#set_shadow_strength(player_shadow_strength)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shadow_form") and wall_raycast.is_colliding():
@@ -209,10 +211,10 @@ func _sync_negative_light() -> void:
 	
 
 
-func set_shadow_strength(e: float) -> void:
-	shadow_light.light_energy = e
-	shadow_light_neg.light_energy = e
-	_sync_negative_light()
+#func set_shadow_strength(e: float) -> void:
+	#shadow_light.light_energy = e
+	#shadow_light_neg.light_energy = e
+	#_sync_negative_light()
 
 ## blocks player during transition
 func _set_player_control(enabled: bool) -> void:
@@ -222,3 +224,10 @@ func _set_player_control(enabled: bool) -> void:
 func get_wall_normal_y_rotation() -> float:
 	var normal_xz := _wall_normal * Vector3(1,0,1)
 	return Vector3.FORWARD.signed_angle_to(-normal_xz, Vector3.UP)
+
+
+func _on_light_sensor_3d_light_level_updated(luminance: float) -> void:
+	print(luminance)
+	shadow_light.light_energy = luminance * 10
+	shadow_light_neg.light_energy = luminance * 10
+	_sync_negative_light()
