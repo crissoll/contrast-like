@@ -37,6 +37,7 @@ const WALL_NORMAL_MAX_Y := 0.7
 @export var grabbed_emission_energy := 0.6
 #endregion
 
+static var player_is_grabbing_something : bool = false
 
 #region References
 ## Area that detects whether the player is close enough to grab the block.
@@ -88,7 +89,7 @@ func _physics_process(_delta: float) -> void:
 		_follow_face()
 	else:
 		# Start holding when the button is held and a player is in range.
-		if Input.is_action_pressed(drag_action):
+		if Input.is_action_just_pressed(drag_action) and not player_is_grabbing_something:
 			var player := _find_player_in_range()
 			if player:
 				grab(player)
@@ -104,6 +105,7 @@ func is_held() -> bool:
 ## Starts holding: turns the player toward the block, remembers the offsets and
 ## removes the block's physics.
 func grab(player: Player) -> void:
+	player_is_grabbing_something = true
 	_player = player
 
 	# Horizontal vector from the player to the block.
@@ -141,7 +143,7 @@ func grab(player: Player) -> void:
 func release() -> void:
 	if not is_held():
 		return
-
+	player_is_grabbing_something = false
 	_player = null
 
 	# Give the physics back and start from a still state, so the block simply
