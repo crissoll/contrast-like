@@ -21,7 +21,19 @@ var transform_change_tracker: TransformChangeTracker
 static var meshes_surfaces : Dictionary[Mesh,PackedVector3Array]
 var shadows_infos : Dictionary[MeshInstance3D,MeshShadowInfo]
 
+func _is_no_shadow_hitbox(node: Node) -> bool:
+	var cur: Node = node
+	while cur != null:
+		if cur.is_in_group(&"noShadowHitbox") or cur.is_in_group(&"noShadow"):
+			return true
+		cur = cur.get_parent()
+	return false
+
 func compute_mesh_shadow_info(mesh:MeshInstance3D) -> void:
+	if _is_no_shadow_hitbox(mesh):
+		if mesh in shadows_infos:
+			shadows_infos[mesh].shadow_shape.points = []
+		return
 	
 	if mesh not in shadows_infos:
 		add_shadow_info(mesh)
@@ -105,6 +117,8 @@ func _ready() -> void:
 	for mesh in meshes:
 		if mesh.cast_shadow == GeometryInstance3D.ShadowCastingSetting.SHADOW_CASTING_SETTING_OFF:
 			continue
+			if _is_no_shadow_hitbox(mesh):
+				continue
 		transform_change_tracker.add_tracking(mesh)
 		compute_mesh_shadow_info(mesh)
 		
