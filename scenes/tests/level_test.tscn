@@ -110,20 +110,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5317631, -0.024746656)
 [node name="Obstacle" parent="LevelContainer/RandomPlatforms" unique_id=1844680785 instance=ExtResource("4_mp4e1")]
 transform = Transform3D(8, 0, 0, 0, 9.91, 0, 0, 0, 3, -18.07909, 3.0161076, -18.27445)
 
-[node name="DraggableBlock" parent="LevelContainer" unique_id=1145505051 instance=ExtResource("6_3sik5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.765301, 1, -11.067407)
-
-[node name="DraggableBlock2" parent="LevelContainer" unique_id=1741203562 instance=ExtResource("6_3sik5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.085202, 1, -9.369736)
-
-[node name="DraggableBlock5" parent="LevelContainer" unique_id=612301021 instance=ExtResource("6_3sik5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.093092, 0.9326134, -12.872129)
-
-[node name="DraggableBlock4" parent="LevelContainer" unique_id=2114639572 instance=ExtResource("6_3sik5")]
-transform = Transform3D(0.55952084, 0, 0.82881624, 0, 1, 0, -0.82881624, 0, 0.55952084, 17.372963, 1, -6.0618935)
-base_color = Color(0.95686275, 0.47843137, 0, 0.72156864)
-
-[node name="SpotLight3D" type="SpotLight3D" parent="LevelContainer/DraggableBlock4" unique_id=1092172219]
+[node name="SpotLight3D" type="SpotLight3D" parent="LevelContainer" unique_id=1092172219]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, -1, -1)
 light_energy = 16.0
 light_size = 0.165
@@ -134,7 +121,7 @@ distance_fade_enabled = true
 spot_range = 37.64
 spot_angle = 45.2
 
-[node name="CollidableLight" type="Node3D" parent="LevelContainer/DraggableBlock4/SpotLight3D" unique_id=2059698381 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
+[node name="CollidableLight" type="Node3D" parent="LevelContainer/SpotLight3D" unique_id=2059698381 node_paths=PackedStringArray("level_container", "shadow_container", "light")]
 script = ExtResource("2_w6dyu")
 level_container = NodePath("../../..")
 shadow_container = NodePath("../../../../ShadowContainer")

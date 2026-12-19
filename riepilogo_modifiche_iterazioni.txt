@@ -1,0 +1,18 @@
+RIEPILOGO MODIFICHE (contrast-like-refactored-v4 -> v8)
+
+v5:
+- Aggiunto scripts/game_objects/shadow_hitbox_component.gd (poi rimosso in v6 per usare il sistema esistente).
+- Aggiunti draggable_block_glass.tscn e pushable_block_glass.tscn.
+- Aggiunti gruppi canGrabGlass e canPushGlass in project.godot e grab_component.gd.
+
+v6:
+- Rimosso shadow_hitbox_component.gd, ripristinando il sistema esistente (CollidableLight + MeshShadowInfo su COLLIDABLE_SHADOW).
+- Mantenuti draggable_block_glass.tscn, pushable_block_glass.tscn e supporto gruppi in grab_component.gd / project.godot.
+
+v7:
+- Impostato cast_shadow = 0 e gruppi noShadow / noShadowHitbox su draggable_block_glass.tscn e pushable_block_glass.tscn.
+- Aggiornato collidable_light.gd per ignorare noShadow / noShadowHitbox in compute_mesh_shadow_info.
+- Aggiunto _lock_other_push_blocks in grab_component.gd per bloccare gli altri push block durante la presa.
+
+v8:
+- Corretto Parse Error in grab_component.gd: sostituito RigidBody3D.FREEZE_MODE_RIGID (inesistente in Godot 4) con RigidBody3D.FREEZE_MODE_STATIC.

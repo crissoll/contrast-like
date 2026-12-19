@@ -2,9 +2,27 @@ class_name Player
 extends CharacterBody3D
 
 #region References
+
+@export_group("Push / Orbit")
+@export_range(0.0, 30.0, 0.1) var push_move_speed := 4.5:
+	get:
+		return grab_component.push_move_speed if grab_component else push_move_speed
+	set(value):
+		push_move_speed = value
+		if grab_component:
+			grab_component.push_move_speed = value
+@export_range(0.0, 20.0, 0.1) var push_orbit_speed := 2.2:
+	get:
+		return grab_component.orbit_speed if grab_component else push_orbit_speed
+	set(value):
+		push_orbit_speed = value
+		if grab_component:
+			grab_component.orbit_speed = value
+
 @export_group("References")
 @export var camera_rig: CompCameraHandler
 @export var comp_shadow : CompShadow
+@export var grab_component: GrabComponent
 @export var visuals: Node3D
 @export var animation_tree: AnimationTree
 @export var initial_pos: Marker3D

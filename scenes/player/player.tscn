@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bhkad377uwbnm" path="res://scenes/player/state_machine.tscn" id="3_t0fl0"]
 [ext_resource type="Script" uid="uid://fc4pdd0kfhlr" path="res://addons/light_sensor_3d/light_sensor_3d.gd" id="6_0owmy"]
 [ext_resource type="Script" uid="uid://by0d6nkuxnoss" path="res://scripts/player/collision_manager.gd" id="6_75vfm"]
+[ext_resource type="Script" path="res://scripts/player/grab_component.gd" id="7_grab1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_au7uu"]
 
@@ -16,6 +17,9 @@ radius = 0.57373047
 
 [sub_resource type="BoxMesh" id="BoxMesh_au7uu"]
 size = Vector3(0.03314209, 0.24316406, 0.75161743)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_grab_area"]
+radius = 2.0
 
 [sub_resource type="Environment" id="Environment_6idkf"]
 
@@ -87,6 +91,30 @@ states = {
 [node name="BodyPushbackHandler" type="Node" parent="." unique_id=78155631 node_paths=PackedStringArray("player")]
 script = ExtResource("6_75vfm")
 player = NodePath("..")
+
+[node name="GrabComponent" type="Node3D" parent="." unique_id=1954820112 node_paths=PackedStringArray("player", "grab_raycast", "grab_area", "grab_pos", "alt_collision")]
+script = ExtResource("7_grab1")
+player = NodePath("..")
+grab_raycast = NodePath("GrabRayCast")
+grab_area = NodePath("GrabArea")
+grab_pos = NodePath("GrabPos")
+alt_collision = NodePath("AltCollision")
+
+[node name="GrabRayCast" type="RayCast3D" parent="GrabComponent" unique_id=1954820113]
+target_position = Vector3(0, 0, 2.0)
+
+[node name="GrabArea" type="Area3D" parent="GrabComponent" unique_id=1954820116]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabComponent/GrabArea" unique_id=1954820117]
+shape = SubResource("SphereShape3D_grab_area")
+
+[node name="GrabPos" type="Marker3D" parent="GrabComponent" unique_id=1954820114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
+
+[node name="AltCollision" type="CollisionShape3D" parent="GrabComponent" unique_id=1954820115]
+disabled = true
 
 [node name="LightSensor3D" type="Node3D" parent="." unique_id=1802607960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1855633, 0)

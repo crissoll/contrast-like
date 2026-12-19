@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dglasspush01"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_push"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_push"]
+albedo_color = Color(0.72, 0.35, 1.0, 0.35)
+transparency = 1
+roughness = 0.08
+metallic = 0.15
+cull_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_push"]
+
+[node name="PushableBlockGlass" type="RigidBody3D" unique_id=2126530999 groups=["noShadow", "noShadowHitbox", "canPushGlass", "canPush"]]
+mass = 3.0
+can_sleep = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=505856998]
+shape = SubResource("BoxShape3D_push")
+
+[node name="MeshInstance3D" type="MeshInstance3D"
+cast_shadow = 0 parent="." unique_id=1197444997]
+material_override = SubResource("StandardMaterial3D_push")
+mesh = SubResource("BoxMesh_push")
